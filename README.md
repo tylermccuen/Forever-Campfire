@@ -4,7 +4,7 @@ Leveling guide for every WoW Forever profession (Cooking, Fishing, First Aid, Mi
 
 ## In game
 - **Fish button on the minimap** (or the addon compartment): left-click opens the guide, right-click shows/hides the tracker, drag to move.
-- `/fc` opens the guide. `/fc cooking`, `/fc fishing`, `/fc both`, `/fc mining`, `/fc herbalism`, `/fc skinning`, `/fc tailoring` (any profession name), `/fc map`, `/fc pins`, `/fc catches`, `/fc shop`, `/fc sizzle`, `/fc tracker`, `/fc lock`, `/fc minimap`, `/fc mem`, `/fc reset`.
+- `/fc` opens the guide. `/fc cooking`, `/fc fishing`, `/fc both`, `/fc mining`, `/fc herbalism`, `/fc skinning`, `/fc tailoring` (any profession name), `/fc map`, `/fc pins`, `/fc catches`, `/fc shop`, `/fc tracker`, `/fc lock`, `/fc minimap`, `/fc mem`, `/fc reset`.
 
 ## What it does
 - **Skill tree layout**: each guide is drawn as a tree, rank by rank (Apprentice, Journeyman, Expert, Artisan). The rank you're in is open: steps run top to bottom, recipe choices fork into A/B tiles and join again, and rank-up steps show as purple gates. Finished and future ranks fold into one slim tile each (click to open). Click any tile to see it in the detail panel on the right; click an option tile to use that recipe (right-click to let the guide pick again).
@@ -22,11 +22,10 @@ Leveling guide for every WoW Forever profession (Cooking, Fishing, First Aid, Mi
 - **Gathering**: warns when your Mining Pick or Skinning Knife isn't in your bags, or Find Minerals / Find Herbs is off. Mining offers a "smelt Auction House ore" option for 1-125.
 - **Vendor alerts**: when a vendor sells a recipe or supply the route needs, a chat message tells you how many you still need.
 - **Tracker**: a small movable panel. It follows the profession you last gained a point in; right-click it to pick one.
-- **Sizzle!**: a little timing mini-game that pops up while you craft from a profession window (never while fishing). Left-click inside the gold zone to build a combo; right-drag to move it. It's just for fun and doesn't change anything about the craft. Turn it off with the checkbox at the bottom of the guide.
 
 ## Controller
 
-Every action has a key binding (Options > Keybindings > AddOns > Forever Campfire), so it can go on a gamepad button there or in ConsolePort: open or close, next and previous tab, next and previous step (scrolls in the Recipes and Camp lists), back to the step you're on, switch recipe option, switch Route and Recipes, shopping list, tracker on and off, tracker's profession, and Sizzle!. The window never takes gamepad buttons for itself, so movement and abilities keep working while it's open. The windows register with ConsolePort's cursor when ConsolePort is installed (`UI/Controller.lua`).
+Every action has a key binding (Options > Keybindings > AddOns > Forever Campfire), so it can go on a gamepad button there or in ConsolePort: open or close, next and previous tab, next and previous step (scrolls in the Recipes and Camp lists), back to the step you're on, switch recipe option, switch Route and Recipes, shopping list, tracker on and off, and the tracker's profession. The window never takes gamepad buttons for itself, so movement and abilities keep working while it's open. The windows register with ConsolePort's cursor when ConsolePort is installed (`UI/Controller.lua`).
 
 ## Adding a profession (same layout)
 1. Add `Data/<Profession>.lua` in two parts (see `Data/Mining.lua`):

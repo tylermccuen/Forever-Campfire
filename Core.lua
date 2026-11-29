@@ -39,8 +39,6 @@ local DEFAULTS = {
   mapPins = true,        -- draw the current step's pins on the world map       -- show tabs for professions you haven't learned
   trackerScale = 1,
   minimap = { hide = false, angle = 200 },
-  minigame = true,       -- Sizzle! mini-game while crafting
-  minigameBest = 0,
 }
 
 local CHAR_DEFAULTS = {
@@ -67,6 +65,8 @@ function ns.InitDB()
   fill(ForeverCampfireDB, DEFAULTS)
   fill(ForeverCampfireCharDB, CHAR_DEFAULTS)
   ns.db = ForeverCampfireDB
+  -- settings from the removed Sizzle! mini-game
+  ns.db.minigame, ns.db.minigameBest, ns.db.minigamePos = nil, nil, nil
   ns.char = ForeverCampfireCharDB
 end
 

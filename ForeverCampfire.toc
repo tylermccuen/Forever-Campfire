@@ -39,7 +39,6 @@ UI\Lists.lua
 UI\Main.lua
 UI\Tracker.lua
 UI\Minimap.lua
-UI\MiniGame.lua
 UI\MapPins.lua
 UI\Controller.lua
 Hooks.lua
