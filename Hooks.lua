@@ -205,6 +205,7 @@ function ns.InitUI()
   buildIndex()
   hookTooltips()
   if ns.InitMinimap then ns.InitMinimap() end
+  if ns.InitMiniGame then ns.InitMiniGame() end
   if ns.InitMapPins then pcall(ns.InitMapPins) end
   ns.RequestRefresh()
 end

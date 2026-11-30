@@ -2,8 +2,7 @@
 
 ## 0.6.2
 
-- Removed the Sizzle! mini-game.
-- Controller friendly: new key bindings (Options > Keybindings > AddOns > Forever Campfire) for opening the guide, switching tabs, moving step by step through the route, switching recipe options, Route and Recipes, the shopping list, and the tracker. Put them on gamepad buttons there or in ConsolePort. Moving to a step unfolds its rank and scrolls to it.
+- Controller friendly: new key bindings (Options > Keybindings > AddOns > Forever Campfire) for opening the guide, switching tabs, moving step by step through the route, switching recipe options, Route and Recipes, the shopping list, the tracker and Sizzle!. Put them on gamepad buttons there or in ConsolePort. Moving to a step unfolds its rank and scrolls to it.
 - Works with ConsolePort's on-screen cursor.
 - Fixed: the close button didn't work during combat.
 - Fixed: opening Recipes after the Camp tab drew both on top of each other.
@@ -13,6 +12,7 @@
 - Fixed: the resize corner could make the window jump to a huge size. The window now stays between its minimum size and your screen size, and a window saved too big shrinks back.
 - Resizing redraws the window at most 10 times a second, so dragging the corner stays smooth.
 - Proofread every guide: full sentences instead of fragments, proper plurals in material counts, and the same wording for the same advice across professions.
+- Fixed: Sizzle! didn't pop up when crafting. It now notices the profession window on every client, and it also starts for crafts with no cast bar.
 - Bigger item icons in material lists, the shopping list and alerts, with more space between lines so they no longer run into the text. Step tiles have bigger icons too.
 - Every crafting step now has a "Learn:" line: whether the recipe comes from your trainer (and at what skill), comes with the profession, or needs a plans, pattern, formula, schematic or manual item. Once you know a recipe, it says so instead.
 - Finished steps still list each recipe's materials, so you can look back and plan ahead. Every material line also says how many one craft takes.
