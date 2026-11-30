@@ -455,6 +455,18 @@ do
   C_Spell = { GetSpellName = function(id) return id == 7620 and "Fishing" or "Cooking" end }
   fire(ev, "UNIT_SPELLCAST_START", "player", "guid", 7620)
   check(not ns.MiniGameShown(), "Sizzle! never opens for Fishing")
+  -- controller: A flips while it's up
+  local oldPad = C_GamePad
+  C_GamePad = { IsEnabled = function() return true end }
+  ns.ShowMiniGame()
+  local frame = ns.SizzleFrame()
+  local before = ns.SizzleFlips()
+  frame.scripts.OnGamePadButtonDown(frame, "PAD1")
+  check(ns.SizzleFlips() == before + 1, "Sizzle!: the A button flips on a controller")
+  frame.scripts.OnGamePadButtonDown(frame, "PADDUP")
+  check(ns.SizzleFlips() == before + 1, "Sizzle!: other controller buttons are left alone")
+  C_GamePad = oldPad
+  ns.HideMiniGame()
   C_Spell = oldName
   fire(ev, "TRADE_SKILL_CLOSE")
 end

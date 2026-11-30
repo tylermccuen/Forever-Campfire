@@ -26,7 +26,7 @@ Leveling guide for every WoW Forever profession (Cooking, Fishing, First Aid, Mi
 
 ## Controller
 
-Every action has a key binding (Options > Keybindings > AddOns > Forever Campfire), so it can go on a gamepad button there or in ConsolePort: open or close, next and previous tab, next and previous step (scrolls in the Recipes and Camp lists), back to the step you're on, switch recipe option, switch Route and Recipes, shopping list, tracker on and off, tracker's profession, and Sizzle!. The window never takes gamepad buttons for itself, so movement and abilities keep working while it's open. The windows register with ConsolePort's cursor when ConsolePort is installed (`UI/Controller.lua`).
+Every action has a key binding (Options > Keybindings > AddOns > Forever Campfire), so it can go on a gamepad button there or in ConsolePort: open or close, next and previous tab, next and previous step (scrolls in the Recipes and Camp lists), back to the step you're on, switch recipe option, switch Route and Recipes, shopping list, tracker on and off, tracker's profession, and Sizzle!. Sizzle! takes the A button (Cross) only while it's on screen, to flip. Otherwise the window never takes gamepad buttons for itself, so movement and abilities keep working while it's open. The windows register with ConsolePort's cursor when ConsolePort is installed (`UI/Controller.lua`).
 
 ## Adding a profession (same layout)
 1. Add `Data/<Profession>.lua` in two parts (see `Data/Mining.lua`):

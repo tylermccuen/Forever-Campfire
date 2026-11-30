@@ -43,8 +43,10 @@ local function updateScore()
     .. "   Best " .. C.gold .. (ns.db.minigameBest or 0) .. C.r)
 end
 
+local flips = 0
 local function flip()
   if cooldown > 0 then return end
+  flips = flips + 1
   cooldown = 0.35
   local center = zoneX + ZONE / 2
   local d = math.abs(pos - center)
@@ -64,6 +66,16 @@ local function flip()
   updateScore()
   newZone()
 end
+
+-- Is the player using a controller? (the game's gamepad mode, or ConsolePort)
+local function usingPad()
+  if C_GamePad and C_GamePad.IsEnabled and C_GamePad.IsEnabled() then return true end
+  if GetCVarBool and GetCVarBool("GamePadEnable") then return true end
+  return rawget(_G, "ConsolePort") ~= nil
+end
+
+-- The bottom face button flips: A on Xbox pads, Cross on PlayStation.
+local FLIP_BUTTON = "PAD1"
 
 local function build()
   g = CreateFrame("Button", "ForeverCampfireSizzle", UIParent, "BackdropTemplate")
@@ -86,11 +98,23 @@ local function build()
 
   local title = g:CreateFontString(nil, "OVERLAY", "GameFontNormal")
   title:SetPoint("TOPLEFT", 10, -8)
-  title:SetText("|TInterface\\Icons\\INV_Misc_Food_15:14|t Sizzle!  " .. C.grey .. "click in the gold" .. C.r)
+  g.title = title
 
   local close = CreateFrame("Button", nil, g, "UIPanelCloseButton")
   close:SetSize(22, 22); close:SetPoint("TOPRIGHT", -2, -2)
   close:SetScript("OnClick", function() g:Hide(); lastCast = 0 end)
+
+  -- Controller: while Sizzle! is up, A flips. Other buttons go on to the game.
+  g:SetScript("OnGamePadButtonDown", function(self, button)
+    local mine = (button == FLIP_BUTTON)
+    if self.SetPropagateKeyboardInput and not (InCombatLockdown and InCombatLockdown()) then
+      self:SetPropagateKeyboardInput(not mine)
+    end
+    if mine then flip() end
+  end)
+  g:SetScript("OnHide", function(self)
+    if self.EnableGamePadButton then self:EnableGamePadButton(false) end
+  end)
 
   g.bar = CreateFrame("Frame", nil, g)
   g.bar:SetSize(W, 16); g.bar:SetPoint("TOP", 0, -30)
@@ -116,7 +140,11 @@ local function build()
     end
     if lastCast > 0 and GetTime() - lastCast > HIDE_AFTER then self:Hide() end
   end)
-  g:SetScript("OnShow", function()
+  g:SetScript("OnShow", function(self)
+    local pad = usingPad()
+    if self.EnableGamePadButton then self:EnableGamePadButton(pad) end
+    self.title:SetText("|TInterface\\Icons\\INV_Misc_Food_15:14|t Sizzle!  " .. C.grey
+      .. (pad and "press A in the gold" or "click in the gold") .. C.r)
     score, combo, speed = 0, 0, 140
     g.msg:SetText("")
     updateScore(); newZone()
@@ -168,3 +196,5 @@ end
 -- for the offline test
 function ns.MiniGameShown() return g ~= nil and g:IsShown() end
 function ns.HideMiniGame() if g then g:Hide() end end
+function ns.SizzleFlips() return flips end
+function ns.SizzleFrame() return g end
